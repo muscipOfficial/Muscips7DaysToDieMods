@@ -1,0 +1,14 @@
+<BlitzFist>
+
+<append xpath="/recipes">
+
+<recipe name="BlitzFist" count="1" craft_area="workbench" tags="learnable,workbenchCrafting">
+	<ingredient name="resourceForgedSteel" count="5"/>
+	<ingredient name="resourceDuctTape" count="5"/>
+	<ingredient name="resourceElectricParts" count="10"/>
+	<ingredient name="resourceMechanicalParts" count="5"/>
+</recipe>
+
+</append>
+
+</BlitzFist>
