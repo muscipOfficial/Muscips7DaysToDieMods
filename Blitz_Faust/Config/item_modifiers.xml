@@ -1,0 +1,27 @@
+<BlitzFist>
+	<append xpath="/item_modifiers">
+	  <item_modifier name="BlitzFist" installable_tags="knuckleSkill" modifier_tags="durability" blocked_tags="noMods,perkDeepCuts" type="attachment">
+		  <property name="Extends" value="modGeneralMaster"/>
+		  <property name="UnlockedBy" value="BlitzFistSchematic" />
+		  <property name="CustomIcon" value="modBlitzFist" />
+		  <property name="Stacknumber" value="1" />
+		  <property name="EconomicValue" value="5000"/>
+		  <property name="Group" value="Mods" />
+		  <property name="DropMeshfile" value="@Other/Items/Misc/sack_droppedPrefab.prefab" />
+		  
+		  <!-- Control attacks and passives -->
+		<effect_group tiered="false">
+			<triggered_effect trigger="onSelfPrimaryActionStart" action="AddBuff" buff="buffBlitzLMB"/>
+			<triggered_effect trigger="onSelfSecondaryActionStart" action="AddBuff" buff="buffFaustRMB"/>
+			
+			<passive_effect name="DegradationPerUse" operation="perc_add" value="-.5" />
+			<passive_effect name="Mobility" operation="perc_add" value=".5"/>
+			<passive_effect name="StaminaMax" operation="base_add" value="50"/>
+			
+			<triggered_effect trigger="onSelfDamagedOther" action="AddBuff" target="other" buff="buffInjuryKnockdown01">
+				<requirement name="RandomRoll" seed_type="Random" target="self" min_max="0,100" operation="LTE" value="20"/>
+			</triggered_effect>
+	    </effect_group>
+	  </item_modifier>
+	</append>
+</BlitzFist>
