@@ -1,0 +1,14 @@
+Key,File,Type,UsedInMainMenu,NoTranslate,english,Context
+
+BlitzFist,item_modifiers,Mod,,,Blitz Faust,,
+BlitzFistDesc,item_modifiers,Mod,,,"Modification for brawling weapons enabling stacking Attack speed, Damage and Recovery buffs whilst equipped, Slightly increases durability, stamina, mobility and chance to knockdown",,
+
+BlitzFistSchematic,item_modifiers,Item,,,Blitz Faust Schematic,,
+BlitzFistSchematicDesc,item_modifiers,Item,,,Read this to learn how to craft a Blitz Faust attachment,,
+
+buffBlitzLMBName,buffs,Buff,,,Blitz Faust,,
+buffBlitzLMBLongDesc,buffs,Buff,,,"Lightning Fist: Gain 10% stacking swing speed, up to 300%. Every 5 seconds without a left punch, it downgrades by 50%.",,
+
+
+buffFaustRMBName,buffs,Buff,,,Panzer Faust,,
+buffFaustRMBLongDesc,buffs,Buff,,,"Armor Fist: Gain 1% stacking Stamina regen and Dmg, up to 20%. Every 20 seconds without a right punch, it downgrades by 5%.",,

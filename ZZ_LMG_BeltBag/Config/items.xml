@@ -1,0 +1,53 @@
+<config>
+
+<append xpath="/items" >
+
+	<item name="LMGBeltBagSchematic">
+		<property name="Extends" value="schematicNoQualityMaster"/>
+		<property name="CreativeMode" value="Player" />
+		<property name="CustomIcon" value="modLMGBeltBag" />
+		<property name="CustomIconTint" value="255,81,69" />
+		<property name="Unlocks" value="LMGBeltBag" />
+		<effect_group tiered="false">
+			<triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar="LMGBeltBag" operation="set" value="1" />
+			<triggered_effect trigger="onSelfPrimaryActionEnd" action="GiveExp" exp="100" />
+		</effect_group>
+	</item>
+
+</append>
+
+
+<!-- *** IZY New *** Add tag gunMGT3M60 -->
+<conditional>
+<if cond="mod_loaded('IGP_Classic')">
+
+	<csv xpath="/items/item[@name='gunMGT3M60']/property[@name='Tags']/@value" op="add" delim=",">IZYLMG</csv>
+
+</if>
+</conditional>
+
+
+<!-- *** IZY Classic *** Add tag IZYgunT3AutomaticRifleLightMachinegunM240MGLMG
+IZYgunT4AutomaticRifleLightMachinegunLMGANM2M1919StingerMG -->
+<conditional>
+<if cond="mod_loaded('IZY_EWP_762packV2')">
+
+	<csv xpath="/items/item[@name='IZYgunT3AutomaticRifleLightMachinegunM240MGLMG' or @name='IZYgunT4AutomaticRifleLightMachinegunLMGANM2M1919StingerMG']/property[@name='Tags']/@value" op="add" delim=",">IZYLMG</csv>
+
+</if>
+</conditional>
+
+
+<!-- *** EFTX *** Add tag gunfnminimi - gunrpd - gunm60e6 - gunpkp - gunrpk16 -->
+<conditional>
+<if cond="mod_loaded('EFTX_Pack_Core')">
+
+	<csv xpath="/items/item[@name='gunfnminimi' or @name='gunm60e6' or @name='gunrpd' or @name='gunpkp' or @name='gunrpk16']/property[@name='Tags']/@value" op="add" delim=",">EFTLMG</csv>
+
+</if>
+</conditional>
+
+</config>
+
+
+

@@ -1,0 +1,19 @@
+<configs>
+
+<append xpath="lootcontainers/lootgroup[@name='groupWeaponsT1_Melee']">
+	<item name="BlitzFist"/>
+</append>
+
+<append xpath="lootcontainers/lootgroup[@name='modMeleeT2']">
+	<item name="BlitzFist"/>
+</append>
+
+<append xpath="lootcontainers/lootgroup[@name='groupMilitaryBooks']">
+	<item name="BlitzFistSchematic"/>
+</append>
+
+<append xpath="lootcontainers/lootgroup[@name='groupShotgunMessiahBooks']">
+	<item name="BlitzFistSchematic"/>
+</append>
+
+</configs>

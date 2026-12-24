@@ -1,0 +1,7 @@
+Key,File,Type,UsedInMainMenu,NoTranslate,english,Context
+
+LMGBeltBag,item_modifiers,Mod,,,LMG Belt Bag,,
+LMGBeltBagDesc,item_modifiers,Mod,,,Advanced LMG belt-feeder carried on your back allows extended firing with various support mechanics. Heavy weight reduces jumping height and mobility.,,
+
+LMGBeltBagSchematic,progression,perk  book,,,LMG Belt Bag Schematic,,
+LMGBeltBagSchematicDesc,progression,perk  book,,,Read this to learn how to craft a LMG Belt Bag,,

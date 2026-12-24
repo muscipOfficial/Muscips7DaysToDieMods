@@ -1,0 +1,109 @@
+<config>
+	
+    <append xpath="/buffs">
+
+	<!-- *** buffBlitzLMB -->
+	<!-- TRIGGERED_BY: Attachment = BlitzFist -->
+	<!-- Gain 10% atk speed per swing, up to 300%. After 5 seconds without attacking, reduce by 100% and wait 5 more seconds.-->
+	<buff name="buffBlitzLMB" name_key="buffBlitzLMBName" description_key="buffBlitzLMBLongDesc" showonhud="true" icon="ui_game_symbol_BlitzLMB">
+		<stack_type value="replace"/>
+		<duration value="0"/>
+		<display_value value=".BlitzLMBEffectDisplay"/>
+		<display_value_key value="+{0:0}% BLITZ"/>
+
+		<effect_group>
+			<!-- If LT(less than) 290%, each attack adds 10% to the counter -->
+			<triggered_effect trigger="onSelfBuffStart" action="ModifyCVar" cvar=".BlitzLMBEffect" operation="set" value=".1"/>
+			<triggered_effect trigger="onSelfBuffStack" action="ModifyCVar" cvar=".BlitzLMBEffect" operation="add" value=".1">
+				<requirement name="CVarCompare" cvar=".BlitzLMBEffect" operation="LT" value="2.9"/>
+			</triggered_effect>
+			<!-- Setup/Update display, value*100 to show integer as percent -->
+			<triggered_effect trigger="onSelfBuffStart" action="ModifyCVar" cvar=".BlitzLMBEffectDisplay" operation="set" value="@.BlitzLMBEffect"/>
+			<triggered_effect trigger="onSelfBuffStack" action="ModifyCVar" cvar=".BlitzLMBEffectDisplay" operation="set" value="@.BlitzLMBEffect"/>
+			<triggered_effect trigger="onSelfBuffStart" action="ModifyCVar" cvar=".BlitzLMBEffectDisplay" operation="multiply" value="100"/>
+			<triggered_effect trigger="onSelfBuffStack" action="ModifyCVar" cvar=".BlitzLMBEffectDisplay" operation="multiply" value="100"/>
+			<!-- If item has tag, increase damage by counter -->
+			<passive_effect name="AttacksPerMinute" operation="perc_add" value="@.BlitzLMBEffect">
+				<requirement name="ItemHasTags" tags="knuckleSkill"/> <!-- old tag= perkBrawler -->
+			</passive_effect>
+			<!-- Set/Stack the duration. Decrease on update. -->
+			<triggered_effect trigger="onSelfBuffStart" action="ModifyCVar" cvar=".BlitzLMBDuration" operation="set" value="5"/>
+			<triggered_effect trigger="onSelfBuffStack" action="ModifyCVar" cvar=".BlitzLMBDuration" operation="set" value="5"/>
+			<triggered_effect trigger="onSelfBuffUpdate" action="ModifyCVar" cvar=".BlitzLMBDuration" operation="add" value="-1"/>
+		</effect_group>
+
+		<effect_group>
+			<!-- If duration and counter are go, reduce buff value by 10%, and reset duration to 5 seconds. Update display. -->
+			<requirement name="CVarCompare" cvar=".BlitzLMBDuration" operation="LTE" value="0"/>
+			<requirement name="CVarCompare" cvar=".BlitzLMBEffect" operation="GT" value=".5"/>
+				<triggered_effect trigger="onSelfBuffUpdate" action="ModifyCVar" cvar=".BlitzLMBEffect" operation="add" value="-.5"/>
+				<triggered_effect trigger="onSelfBuffUpdate" action="ModifyCVar" cvar=".BlitzLMBDuration" operation="set" value="5"/>
+				<triggered_effect trigger="onSelfBuffUpdate" action="ModifyCVar" cvar=".BlitzLMBEffectDisplay" operation="set" value="@.BlitzLMBEffect"/>
+				<triggered_effect trigger="onSelfBuffUpdate" action="ModifyCVar" cvar=".BlitzLMBEffectDisplay" operation="multiply" value="100"/>
+		</effect_group>
+
+		<effect_group>
+			<!-- If duration 0, remove buff and reset values to 0 -->
+			<triggered_effect trigger="onSelfBuffUpdate" action="RemoveBuff" buff="buffBlitzLMB">
+				<requirement name="CVarCompare" cvar=".BlitzLMBDuration" operation="LTE" value="0"/>
+			</triggered_effect>
+			<triggered_effect trigger="onSelfBuffRemove" action="RemoveCVar" cvar=".BlitzLMBEffect,.BlitzLMBEffectDisplay,.BlitzLMBDuration"/>
+		</effect_group>
+	</buff>
+
+	<!-- *** buffFaustRMB -->
+	<!-- TRIGGERED_BY: Attachment = BlitzFist -->
+	<!-- Scaling stamina regen 1/2/3/4/5 %/s -->
+	<buff name="buffFaustRMB" name_key="buffFaustRMBName" description_key="buffFaustRMBLongDesc" showonhud="true" icon="ui_game_symbol_FaustRMB">
+		<stack_type value="replace"/>
+		<duration value="0"/>
+		<display_value value=".FaustRMBEffectDisplay"/>
+		<display_value_key value="+{0:0}% FAUST"/>
+		
+		<effect_group>
+			<!-- If LT(less than) 10%, each heavy attack adds 1% to the counter -->
+			<triggered_effect trigger="onSelfBuffStart" action="ModifyCVar" cvar=".FaustRMBEffect" operation="set" value=".01"/>
+			<triggered_effect trigger="onSelfBuffStack" action="ModifyCVar" cvar=".FaustRMBEffect" operation="add" value=".01">
+				<requirement name="CVarCompare" cvar=".FaustRMBEffect" operation="LT" value=".2"/>
+			</triggered_effect>
+			 <!-- heal player by 2HP on buff start / stack -->
+			<triggered_effect trigger="onSelfBuffStart" action="ModifyStats" stat="Health" operation="add" value="2"/>
+			<triggered_effect trigger="onSelfBuffStack" action="ModifyStats" stat="Health" operation="add" value="2"/>
+			<!-- Setup/Update display, value*100 to show integer as percent -->
+			<triggered_effect trigger="onSelfBuffStart" action="ModifyCVar" cvar=".FaustRMBEffectDisplay" operation="set" value="@.FaustRMBEffect"/>
+			<triggered_effect trigger="onSelfBuffStack" action="ModifyCVar" cvar=".FaustRMBEffectDisplay" operation="set" value="@.FaustRMBEffect"/>
+			<triggered_effect trigger="onSelfBuffStart" action="ModifyCVar" cvar=".FaustRMBEffectDisplay" operation="multiply" value="100"/>
+			<triggered_effect trigger="onSelfBuffStack" action="ModifyCVar" cvar=".FaustRMBEffectDisplay" operation="multiply" value="100"/>
+			<!-- increase stamina regen and damage by current counter -->
+			<passive_effect name="StaminaChangeOT" operation="perc_add" value="@.FaustRMBEffect"/>
+			<passive_effect name="EntityDamage" operation="perc_add" value="@.FaustRMBEffect"/>
+			<!-- If item has tag, reduce target armor -->
+			<triggered_effect trigger="onSelfDamagedOther" action="AddBuff" target="other" buff="buffArmorShredding"> <!-- armor piercing -->
+				<requirement name="ItemHasTags" tags="knuckleSkill"/> <!-- old tag= perkBrawler -->
+			</triggered_effect>
+			<!-- Set/Stack the duration. Decrease on update. -->
+			<triggered_effect trigger="onSelfBuffStart" action="ModifyCVar" cvar=".FaustRMBDuration" operation="set" value="20"/>
+			<triggered_effect trigger="onSelfBuffUpdate" action="ModifyCVar" cvar=".FaustRMBDuration" operation="add" value="-1"/>
+		</effect_group>
+
+		<effect_group>
+			<!-- If duration and counter are go, reduce buff value by 1%, and reset duration to 20 seconds. Update display. -->
+			<requirement name="CVarCompare" cvar=".FaustRMBDuration" operation="LTE" value="0"/>
+			<requirement name="CVarCompare" cvar=".FaustRMBEffect" operation="GT" value=".05"/>
+				<triggered_effect trigger="onSelfBuffUpdate" action="ModifyCVar" cvar=".FaustRMBEffect" operation="add" value="-.05"/>
+				<triggered_effect trigger="onSelfBuffUpdate" action="ModifyCVar" cvar=".FaustRMBDuration" operation="set" value="20"/>
+				<triggered_effect trigger="onSelfBuffUpdate" action="ModifyCVar" cvar=".FaustRMBEffectDisplay" operation="set" value="@.FaustRMBEffect"/>
+				<triggered_effect trigger="onSelfBuffUpdate" action="ModifyCVar" cvar=".FaustRMBEffectDisplay" operation="multiply" value="100"/>
+		</effect_group>
+
+		<effect_group>
+			<!-- If duration 0, remove buff and reset values to 0 -->
+			<triggered_effect trigger="onSelfBuffUpdate" action="RemoveBuff" buff="buffFaustRMB">
+				<requirement name="CVarCompare" cvar=".FaustRMBDuration" operation="LTE" value="0"/>
+			</triggered_effect>
+			<triggered_effect trigger="onSelfBuffRemove" action="RemoveCVar" cvar=".FaustRMBEffect,.FaustRMBEffectDisplay,.FaustRMBDuration"/>
+		</effect_group>
+	</buff>
+
+	</append>
+</config>

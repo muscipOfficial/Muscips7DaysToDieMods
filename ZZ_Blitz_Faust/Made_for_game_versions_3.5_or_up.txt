@@ -1,0 +1,1 @@
+devnote: main change from v1.0-v3.X version is localization format to CSV from TXT

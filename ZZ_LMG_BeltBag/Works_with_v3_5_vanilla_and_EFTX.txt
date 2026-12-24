@@ -1,0 +1,10 @@
+tested with:
+vanilla 3.5
+
+EFTX
+
+EFTX+ClassicIZY
+
+ClassicIZY
+
+NewIZY
