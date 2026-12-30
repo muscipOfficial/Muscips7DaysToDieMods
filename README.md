@@ -56,11 +56,11 @@ Install manually by unzipping the LMGBeltBag folder and placing it inside \7 Day
 ## BlitzFaust:
 Introducing the Blitz Faust, brawling weapon attachment that has 4 passive effects and 2 active stacking buffs which only affect knuckle weapons.
 
-Passive Buff:
--50% Durability use
-+50% Mobility
-+50 Stamina
-+20% Knockdown chance
+	Passive Buff:
+	-50% Durability use
+	+50% Mobility
+	+50 Stamina
+	+20% Knockdown chance
 
 LMB (Blitz Faust) Buff:
 +10% Attack Speed per swing, maximum 300%
